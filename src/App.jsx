@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { addTodo, deleteTodo,editTodos } from "./features/todoSlice";
+import { addTodo, deleteTodo, editTodos } from "./features/todoSlice";
+import {useGetProductsQuery} from "./services/product"
+
 
 function App() {
   const [input, setInput] = useState("");
   const [editId, setEditId] = useState(null);
   const dispatch = useDispatch();
-
   // Correct selector
   const todos = useSelector((state) => state.todos.todos);
 
@@ -19,6 +20,8 @@ function App() {
     );
     setInput("");
   }
+
+  const {data} = useGetProductsQuery();
 
   function handleDeleteTodo(id) {
     dispatch(deleteTodo(id));
@@ -55,7 +58,7 @@ function App() {
       </div>
 
       <div className="mt-4">
-        {todos.map((todo) => (
+        {data?.map((todo) => (
           <div key={todo.id} className="text-white flex gap-4 mb-2">
             <span>{todo.title}</span>
             <button
